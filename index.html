@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Sistem Manajemen Kesehatan dan Keselamatan Kerja</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #3498db;
+        }
+        
+        .hero {
+            background-color: #3498db;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .main-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar {
+            background-color: white;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .article {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .article:last-child {
+            border-bottom: none;
+        }
+        
+        .article h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .article h3 {
+            color: #3498db;
+            margin: 20px 0 10px;
+        }
+        
+        .article p {
+            margin-bottom: 15px;
+        }
+        
+        .article ul, .article ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .sidebar h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        .author-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #3498db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .categories ul {
+            list-style: none;
+        }
+        
+        .categories ul li {
+            margin-bottom: 10px;
+        }
+        
+        .categories ul li a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        
+        .categories ul li a:hover {
+            text-decoration: underline;
+        }
+        
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 300px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 15px;
+            color: #3498db;
+        }
+        
+        .copyright {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">K3 BLOG</div>
+                <nav>
+                    <ul>
+                        <li><a href="#">Beranda</a></li>
+                        <li><a href="#">Artikel</a></li>
+                        <li><a href="#">Tentang</a></li>
+                        <li><a href="#">Kontak</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <h1>SISTEM MANAJEMEN KESEHATAN DAN KESELAMATAN KERJA</h1>
+            <p>Blog ini membahas tentang pentingnya K3 di tempat kerja, identifikasi risiko, dan upaya pencegahannya</p>
+        </div>
+    </section>
+    
+    <div class="container">
+        <div class="content">
+            <main class="main-content">
+                <article class="article">
+                    <h2>Resiko Bahaya Fisik di Tempat Kerja</h2>
+                    <p>Bahaya fisik di tempat kerja merupakan faktor risiko yang dapat menyebabkan cedera atau penyakit akibat kerja. Bahaya ini dapat berasal dari berbagai sumber dan kondisi lingkungan kerja yang tidak aman.</p>
+                    
+                    <h3>Jenis-jenis Bahaya Fisik</h3>
+                    <ul>
+                        <li><strong>Kebisingan:</strong> Paparan suara dengan intensitas tinggi dapat menyebabkan gangguan pendengaran permanen.</li>
+                        <li><strong>Getaran:</strong> Getaran dari alat atau mesin dapat menyebabkan gangguan pada sistem saraf, tulang, dan sendi.</li>
+                        <li><strong>Radiasi:</strong> Paparan radiasi pengion maupun non-pengion dapat menyebabkan berbagai masalah kesehatan.</li>
+                        <li><strong>Suhu Ekstrem:</strong> Suhu yang terlalu tinggi atau rendah dapat menyebabkan heat stroke, hipotermia, atau gangguan lainnya.</li>
+                        <li><strong>Pencahayaan:</strong> Pencahayaan yang tidak memadai dapat menyebabkan ketegangan mata dan meningkatkan risiko kecelakaan.</li>
+                    </ul>
+                    
+                    <h3>Dampak Bahaya Fisik</h3>
+                    <p>Bahaya fisik dapat menyebabkan berbagai dampak kesehatan, mulai dari gangguan ringan seperti kelelahan hingga kondisi serius seperti gangguan pendengaran permanen, kanker, atau bahkan kematian.</p>
+                </article>
+                
+                <article class="article">
+                    <h2>Penanggulangan Keselamatan Kerja</h2>
+                    <p>Penanggulangan keselamatan kerja merupakan upaya sistematis untuk mencegah kecelakaan kerja dan penyakit akibat kerja melalui berbagai pendekatan dan metode.</p>
+                    
+                    <h3>Strategi Penanggulangan</h3>
+                    <ol>
+                        <li><strong>Identifikasi Bahaya:</strong> Melakukan penilaian risiko secara berkala untuk mengidentifikasi potensi bahaya di tempat kerja.</li>
+                        <li><strong>Pengendalian Teknis:</strong> Menerapkan pengendalian di sumber bahaya, seperti pemasangan pelindung mesin atau sistem ventilasi.</li>
+                        <li><strong>Pengendalian Administratif:</strong> Menetapkan prosedur kerja yang aman, rotasi pekerjaan, dan pembatasan paparan.</li>
+                        <li><strong>Alat Pelindung Diri (APD):</strong> Menyediakan dan mewajibkan penggunaan APD yang sesuai dengan jenis pekerjaan.</li>
+                        <li><strong>Pelatihan dan Edukasi:</strong> Memberikan pelatihan keselamatan kerja secara berkala kepada semua pekerja.</li>
+                    </ol>
+                    
+                    <h3>Peran Manajemen dalam Penanggulangan</h3>
+                    <p>Manajemen memiliki peran kunci dalam penanggulangan keselamatan kerja dengan menyediakan sumber daya yang memadai, menetapkan kebijakan yang jelas, dan menciptakan budaya keselamatan di tempat kerja.</p>
+                </article>
+                
+                <article class="article">
+                    <h2>Faktor Risiko Psikologis dalam K3</h2>
+                    <p>Selain faktor fisik, faktor psikologis juga memainkan peran penting dalam kesehatan dan keselamatan kerja. Stres, burnout, dan masalah mental lainnya dapat mempengaruhi kinerja dan keselamatan pekerja.</p>
+                    
+                    <h3>Jenis Faktor Risiko Psikologis</h3>
+                    <ul>
+                        <li><strong>Beban Kerja:</strong> Tuntutan kerja yang berlebihan dapat menyebabkan stres dan kelelahan mental.</li>
+                        <li><strong>Kontrol atas Pekerjaan:</strong> Kurangnya kontrol atas pekerjaan dapat meningkatkan tingkat stres.</li>
+                        <li><strong>Dukungan Sosial:</strong> Kurangnya dukungan dari rekan kerja atau atasan dapat memperburuk kondisi psikologis.</li>
+                        <li><strong>Kejelasan Peran:</strong> Ketidakjelasan tugas dan tanggung jawab dapat menyebabkan kebingungan dan stres.</li>
+                        <li><strong>Perubahan Organisasi:</strong> Restrukturisasi atau perubahan kebijakan dapat menimbulkan ketidakpastian dan kecemasan.</li>
+                    </ul>
+                    
+                    <h3>Dampak Faktor Psikologis</h3>
+                    <p>Faktor psikologis tidak hanya mempengaruhi kesehatan mental pekerja, tetapi juga dapat meningkatkan risiko kecelakaan kerja, menurunkan produktivitas, dan menyebabkan masalah kesehatan fisik seperti penyakit kardiovaskular.</p>
+                    
+                    <h3>Strategi Penanganan</h3>
+                    <p>Penanganan faktor risiko psikologis memerlukan pendekatan holistik yang meliputi program kesejahteraan karyawan, konseling, manajemen stres, dan penciptaan lingkungan kerja yang mendukung.</p>
+                </article>
+            </main>
+            
+            <aside class="sidebar">
+                <div class="author-info">
+                    <div class="author-avatar">IW</div>
+                    <div>
+                        <h3>Penulis</h3>
+                        <p>Isra Walfitrah & Nurikhsan</p>
+                    </div>
+                </div>
+                
+                <div class="article-info">
+                    <h3>Informasi Artikel</h3>
+                    <p><strong>Tanggal Publikasi:</strong> 15 Oktober 2025</p>
+                    <p><strong>Topik:</strong> Kesehatan dan Keselamatan Kerja</p>
+                </div>
+                
+                <div class="categories">
+                    <h3>Kategori</h3>
+                    <ul>
+                        <li><a href="#">Bahaya Fisik</a></li>
+                        <li><a href="#">Penanggulangan K3</a></li>
+                        <li><a href="#">Faktor Psikologis</a></li>
+                        <li><a href="#">Sistem Manajemen K3</a></li>
+                        <li><a href="#">Regulasi K3</a></li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Tentang Kami</h3>
+                    <p>Blog ini didedikasikan untuk menyebarkan informasi tentang Sistem Manajemen Kesehatan dan Keselamatan Kerja (K3) di Indonesia.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Kontak</h3>
+                    <p>Email: info@k3blog.com</p>
+                    <p>Telepon: (021) 1234-5678</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Link Cepat</h3>
+                    <p><a href="#">Kebijakan Privasi</a></p>
+                    <p><a href="#">Syarat dan Ketentuan</a></p>
+                    <p><a href="#">Peta Situs</a></p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Blog K3 - Dibuat oleh Isra Walfitrah dan Nurikhsan</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
